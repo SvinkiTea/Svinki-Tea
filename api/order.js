@@ -7,7 +7,8 @@ const CATALOG = {
     5: { title: 'Стеклянная гайвань «Сан Цай»', price: 700, unit: 'шт', stock: 5 },
     6: { title: 'Пиала глиняная', price: 350, unit: 'шт', stock: 6 },
     7: { title: 'Гайвань из фарфора «Бараний жир»', price: 800, unit: 'шт', stock: 5 },
-    8: { title: 'Чахай «Квадрат»', price: 650, unit: 'шт', stock: 5 }
+    8: { title: 'Чахай «Квадрат»', price: 650, unit: 'шт', stock: 5 },
+    9: { title: 'Чахай «Молоточковая фактура»', price: 750, unit: 'шт', stock: 5 }
 };
 
 function cleanText(value, maxLength) {
