@@ -5,7 +5,8 @@ const CATALOG = {
     3: { title: 'Те Гуань Инь', price: 390, unit: '50 г', stock: 8 },
     4: { title: 'Синьян Маоцзянь', price: 480, unit: '50 г', stock: 4 },
     5: { title: 'Стеклянная гайвань «Сан Цай»', price: 700, unit: 'шт', stock: 5 },
-    6: { title: 'Пиала глиняная', price: 350, unit: 'шт', stock: 6 }
+    6: { title: 'Пиала глиняная', price: 350, unit: 'шт', stock: 6 },
+    7: { title: 'Гайвань из фарфора «Бараний жир»', price: 800, unit: 'шт', stock: 5 }
 };
 
 function cleanText(value, maxLength) {
