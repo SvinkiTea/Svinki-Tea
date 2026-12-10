@@ -162,6 +162,7 @@
 
         .product-img {
             height: 180px;
+            overflow: hidden;
             background: #EAE3D9;
             display: flex;
             align-items: center;
@@ -169,6 +170,32 @@
             color: #887C75;
             font-size: 0.9rem;
             cursor: pointer;
+        }
+
+        .product-img.has-photo {
+            background: #E8D9C8;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.035);
+        }
+
+        .modal-product-image {
+            width: 100%;
+            max-height: 265px;
+            display: block;
+            margin: 0 0 1.1rem;
+            border-radius: 12px;
+            object-fit: cover;
+            background: #E8D9C8;
         }
 
         .product-info {
@@ -1898,7 +1925,23 @@
             { id: 2, title: "Да Хун Пао", category: "oolong", price: 520, unit: "50 г", stock: 5, desc: "Классический сильноферментированный улун с минеральным послевкусием.", details: { state: "Бодрость и фокус", brew: "95°C, проливы", aroma: "Огненные ноты, карамель", taste: "Мягкий, долгий сладковатый финиш", guide: "5 г на 100 мл кипятка" }, img: "Фото чая" },
             { id: 3, title: "Те Гуань Инь", category: "oolong", price: 390, unit: "50 г", stock: 8, desc: "Светлый улун с ярким цветочно-травянистым ароматом.", details: { state: "Лёгкость, гармония", brew: "85–90°C", aroma: "Луговые цветы, сирень", taste: "Свежий, сладковатый", guide: "6 г на 100 мл" }, img: "Фото чая" },
             { id: 4, title: "Синьян Маоцзянь", category: "green", price: 480, unit: "50 г", stock: 4, desc: "Элитный зелёный чай с мягким освежающим вкусом.", details: { state: "Тонизирует", brew: "80°C", aroma: "Свежая зелень, орех", taste: "Нежный, без горечи", guide: "4 г на 150 мл" }, img: "Фото чая" },
-            { id: 5, title: "Гайвань керамическая 120 мл", category: "dishes", price: 890, unit: "шт", stock: 2, desc: "Классическая белая гайвань для заваривания проливами.", details: { state: "Инструмент церемонии", brew: "Для любых чаёв", aroma: "—", taste: "—", guide: "Классический объём 120 мл" }, img: "Фото посуды" },
+            {
+                id: 5,
+                title: "Стеклянная гайвань «Сан Цай»",
+                category: "dishes",
+                price: 700,
+                unit: "шт",
+                stock: 5,
+                desc: "Классическая трёхпредметная гайвань из прозрачного термостойкого стекла ручной выдувки. Позволяет наблюдать за раскрытием чайного листа и контролировать заваривание.",
+                details: {
+                    purpose: "Универсальная посуда для заваривания любых сортов чая.",
+                    material: "Термостойкое прозрачное стекло ручной выдувки.",
+                    volume: "200 мл",
+                    set: "Чаша, крышка, подставка-блюдце."
+                },
+                image: "assets/products/gaiwan-san-cai.jpeg",
+                img: "Фото посуды"
+            },
             { id: 6, title: "Пиала глиняная", category: "dishes", price: 350, unit: "шт", stock: 6, desc: "Удобная пиала, отлично держит тепло чая.", details: { state: "Уют чаепития", brew: "Для проливов", aroma: "—", taste: "—", guide: "Ручная работа" }, img: "Фото посуды" }
         ];
 
@@ -1970,6 +2013,11 @@
                 : `${product.stock} уп. по ${product.unit}`;
         }
 
+        function renderProductImage(product) {
+            if (!product.image) return product.img;
+            return `<img src="${product.image}" alt="${product.title}" loading="lazy">`;
+        }
+
         function renderProductCartControl(product) {
             const cartItem = cart.find(item => item.id === product.id);
             if (!cartItem) {
@@ -2008,7 +2056,7 @@
                 const lowStockClass = product.stock <= 3 ? ' low' : '';
                 grid.innerHTML += `
                     <article class="product-card">
-                        <div class="product-img" role="button" tabindex="0" aria-label="Открыть карточку товара: ${product.title}" onclick="openProductModal(${product.id})" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openProductModal(${product.id}); }">${product.img}</div>
+                        <div class="product-img${product.image ? ' has-photo' : ''}" role="button" tabindex="0" aria-label="Открыть карточку товара: ${product.title}" onclick="openProductModal(${product.id})" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openProductModal(${product.id}); }">${renderProductImage(product)}</div>
                         <div class="product-info">
                             <div class="product-topline">
                                 <span class="product-category">${getCategoryName(product.category)}</span>
@@ -2054,8 +2102,20 @@
             document.getElementById('modal-price').innerText = `${product.price} ₽ / ${product.unit}`;
             document.getElementById('modal-stock').innerText = `В наличии: ${getStockDescription(product)}`;
             
-            let html = `<p style="margin-bottom: 1rem; font-weight: 500; color: var(--text-main);">${product.desc}</p>`;
-            if (product.details) {
+            let html = product.image
+                ? `<img class="modal-product-image" src="${product.image}" alt="${product.title}">`
+                : '';
+            html += `<p style="margin-bottom: 1rem; font-weight: 500; color: var(--text-main);">${product.desc}</p>`;
+
+            if (product.details?.material) {
+                html += `<div style="background: var(--tag-bg); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                        <p><strong>★ Назначение:</strong> ${product.details.purpose}</p>
+                        <p><strong>★ Материал:</strong> ${product.details.material}</p>
+                        <p><strong>★ Объём:</strong> ${product.details.volume}</p>
+                    </div>
+                    <p><strong>Комплектация:</strong> ${product.details.set}</p>
+                `;
+            } else if (product.details) {
                 html += `<div style="background: var(--tag-bg); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
                         <p><strong>★ Состояние:</strong> ${product.details.state}</p>
                         <p><strong>★ Заварка:</strong> ${product.details.brew}</p>

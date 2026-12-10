@@ -4,7 +4,7 @@ const CATALOG = {
     2: { title: 'Да Хун Пао', price: 520, unit: '50 г', stock: 5 },
     3: { title: 'Те Гуань Инь', price: 390, unit: '50 г', stock: 8 },
     4: { title: 'Синьян Маоцзянь', price: 480, unit: '50 г', stock: 4 },
-    5: { title: 'Гайвань керамическая 120 мл', price: 890, unit: 'шт', stock: 2 },
+    5: { title: 'Стеклянная гайвань «Сан Цай»', price: 700, unit: 'шт', stock: 5 },
     6: { title: 'Пиала глиняная', price: 350, unit: 'шт', stock: 6 }
 };
 
