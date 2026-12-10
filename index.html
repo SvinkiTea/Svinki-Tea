@@ -1959,6 +1959,24 @@
                 },
                 image: "assets/products/gaiwan-yang-zhi-yu.jpeg",
                 img: "Фото посуды"
+            },
+            {
+                id: 8,
+                title: "Чахай «Квадрат»",
+                category: "dishes",
+                price: 650,
+                unit: "шт",
+                stock: 5,
+                desc: "Лаконичный сливник из утолщённого боросиликатного стекла с гранёным основанием.",
+                details: {
+                    featureLabel: "Особенности",
+                    purpose: "Чёткий слив без подтёков, ненагревающаяся ручка.",
+                    material: "Высокотермостойкое стекло: устойчиво к термошоку, подходит для подогрева на открытом огне.",
+                    volume: "350 мл",
+                    set: "Сливник."
+                },
+                image: "assets/products/chahai-square.jpeg",
+                img: "Фото посуды"
             }
         ];
 
@@ -2126,7 +2144,7 @@
 
             if (product.details?.material) {
                 html += `<div style="background: var(--tag-bg); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
-                        <p><strong>★ Назначение:</strong> ${product.details.purpose}</p>
+                        <p><strong>★ ${product.details.featureLabel || 'Назначение'}:</strong> ${product.details.purpose}</p>
                         <p><strong>★ Материал:</strong> ${product.details.material}</p>
                         <p><strong>★ Объём:</strong> ${product.details.volume}</p>
                     </div>
