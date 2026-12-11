@@ -188,14 +188,54 @@
             transform: scale(1.035);
         }
 
+        .modal-product-gallery {
+            margin: 0 0 1.1rem;
+        }
+
         .modal-product-image {
             width: 100%;
             max-height: 265px;
             display: block;
-            margin: 0 0 1.1rem;
             border-radius: 12px;
             object-fit: cover;
             background: #E8D9C8;
+        }
+
+        .modal-product-thumbnails {
+            display: flex;
+            gap: 0.55rem;
+            margin-top: 0.65rem;
+            padding: 0.1rem 0 0.15rem;
+            overflow-x: auto;
+        }
+
+        .modal-product-thumb {
+            width: 66px;
+            height: 52px;
+            flex: 0 0 auto;
+            overflow: hidden;
+            padding: 2px;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            background: #FFFFFF;
+            cursor: pointer;
+        }
+
+        .modal-product-thumb.is-active {
+            border-color: var(--accent);
+        }
+
+        .modal-product-thumb:focus-visible {
+            outline: 3px solid rgba(197, 105, 70, 0.3);
+            outline-offset: 2px;
+        }
+
+        .modal-product-thumb img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border-radius: 4px;
+            object-fit: cover;
         }
 
         .product-info {
@@ -1995,6 +2035,33 @@
                 },
                 image: "assets/products/chahai-hammered-texture.jpeg",
                 img: "Фото посуды"
+            },
+            {
+                id: 10,
+                title: "Шу Пуэр «Сяо Фа То» (销法沱, Xiāo Fǎ Tuó)",
+                category: "puer",
+                price: 650,
+                unit: "шт",
+                stock: 5,
+                desc: "Плотная сягуаньская точа в стиле классической экспортной рецептуры 1976 года — насыщенный, выдержанный Шу Пуэр с глубоким характером.",
+                details: {
+                    state: "Согревающее спокойствие, уютная ровная бодрость, комфортное пищеварение.",
+                    aroma: "Древесно-ореховый, с нотами чернослива, сухих трав и ржаной корочки.",
+                    taste: "Плотный, маслянистый: жареный орех, тёмный шоколад, вяленый финик; горчинка минимальная и быстро уходит.",
+                    aftertaste: "Долгое, сладковато-ореховое, с едва уловимой прохладой и лёгким минеральным следом.",
+                    origin: "Китай, провинция Юньнань, округ Дали. Сырьё — юньнаньский крупнолистовой чай сушки на солнце.",
+                    pressedDate: "15 декабря 2022 г. (партия 202201).",
+                    brew: "Вода 95–100°C; 6–8 г на 150 мл; 7–9 проливов. Также подходит для варки на огне.",
+                    guide: "Быстрая промывка кипятком. Первый пролив — 15 секунд, далее добавляйте по 10 секунд с каждым проливом."
+                },
+                image: "assets/products/xiao-fa-tuo-1.jpg",
+                photos: [
+                    "assets/products/xiao-fa-tuo-1.jpg",
+                    "assets/products/xiao-fa-tuo-2.jpg",
+                    "assets/products/xiao-fa-tuo-3.jpg",
+                    "assets/products/xiao-fa-tuo-4.jpg"
+                ],
+                img: "Фото чая"
             }
         ];
 
@@ -2069,6 +2136,34 @@
         function renderProductImage(product) {
             if (!product.image) return product.img;
             return `<img src="${product.image}" alt="${product.title}" loading="lazy">`;
+        }
+
+        function renderProductGallery(product) {
+            const photos = product.photos?.length ? product.photos : (product.image ? [product.image] : []);
+            if (!photos.length) return '';
+
+            const thumbnails = photos.length > 1
+                ? `<div class="modal-product-thumbnails" aria-label="Фотографии товара">
+                    ${photos.map((photo, index) => `
+                        <button class="modal-product-thumb${index === 0 ? ' is-active' : ''}" type="button" onclick="selectProductImage(this, '${photo}')" aria-label="Показать фото ${index + 1} из ${photos.length}">
+                            <img src="${photo}" alt="${product.title}, фото ${index + 1}" loading="lazy">
+                        </button>
+                    `).join('')}
+                </div>`
+                : '';
+
+            return `<div class="modal-product-gallery">
+                <img class="modal-product-image" id="modal-product-main-image" src="${photos[0]}" alt="${product.title}">
+                ${thumbnails}
+            </div>`;
+        }
+
+        function selectProductImage(button, image) {
+            const mainImage = document.getElementById('modal-product-main-image');
+            if (!mainImage) return;
+            mainImage.src = image;
+            document.querySelectorAll('.modal-product-thumb').forEach(thumbnail => thumbnail.classList.remove('is-active'));
+            button.classList.add('is-active');
         }
 
         function renderProductCartControl(product) {
@@ -2155,9 +2250,7 @@
             document.getElementById('modal-price').innerText = `${product.price} ₽ / ${product.unit}`;
             document.getElementById('modal-stock').innerText = `В наличии: ${getStockDescription(product)}`;
             
-            let html = product.image
-                ? `<img class="modal-product-image" src="${product.image}" alt="${product.title}">`
-                : '';
+            let html = renderProductGallery(product);
             html += `<p style="margin-bottom: 1rem; font-weight: 500; color: var(--text-main);">${product.desc}</p>`;
 
             if (product.details?.material) {
@@ -2167,6 +2260,18 @@
                         <p><strong>★ Объём:</strong> ${product.details.volume}</p>
                     </div>
                     <p><strong>Комплектация:</strong> ${product.details.set}</p>
+                `;
+            } else if (product.details?.aftertaste) {
+                html += `<div style="background: var(--tag-bg); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                        <p><strong>★ Состояние:</strong> ${product.details.state}</p>
+                        <p><strong>★ Аромат:</strong> ${product.details.aroma}</p>
+                        <p><strong>★ Вкус:</strong> ${product.details.taste}</p>
+                        <p><strong>★ Послевкусие:</strong> ${product.details.aftertaste}</p>
+                        <p><strong>★ Происхождение:</strong> ${product.details.origin}</p>
+                        <p><strong>★ Дата прессовки:</strong> ${product.details.pressedDate}</p>
+                    </div>
+                    <p><strong>Заваривание:</strong> ${product.details.brew}</p>
+                    <p><strong>Рекомендация:</strong> ${product.details.guide}</p>
                 `;
             } else if (product.details) {
                 html += `<div style="background: var(--tag-bg); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
