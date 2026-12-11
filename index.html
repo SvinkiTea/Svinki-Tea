@@ -1942,7 +1942,60 @@
                 image: "assets/products/gaiwan-san-cai.jpeg",
                 img: "Фото посуды"
             },
-            { id: 6, title: "Пиала глиняная", category: "dishes", price: 350, unit: "шт", stock: 6, desc: "Удобная пиала, отлично держит тепло чая.", details: { state: "Уют чаепития", brew: "Для проливов", aroma: "—", taste: "—", guide: "Ручная работа" }, img: "Фото посуды" }
+            { id: 6, title: "Пиала глиняная", category: "dishes", price: 350, unit: "шт", stock: 6, desc: "Удобная пиала, отлично держит тепло чая.", details: { state: "Уют чаепития", brew: "Для проливов", aroma: "—", taste: "—", guide: "Ручная работа" }, img: "Фото посуды" },
+            {
+                id: 7,
+                title: "Гайвань из фарфора «Бараний жир»",
+                category: "dishes",
+                price: 800,
+                unit: "шт",
+                stock: 5,
+                desc: "Классическая трёхпредметная гайвань из знаменитого фарфора Дэхуа «бараний жир». Гладкая шелковистая поверхность, мягкое нефритовое свечение и широкий бортик для комфортного заваривания.",
+                details: {
+                    purpose: "Универсальная посуда для заваривания любых сортов чая.",
+                    material: "Фарфор Дэхуа «Бараний жир» (Yang Zhi Yu Ci / 羊脂玉瓷).",
+                    volume: "145 мл",
+                    set: "Чаша, крышка, подставка-блюдце."
+                },
+                image: "assets/products/gaiwan-yang-zhi-yu.jpeg",
+                img: "Фото посуды"
+            },
+            {
+                id: 8,
+                title: "Чахай «Квадрат»",
+                category: "dishes",
+                price: 650,
+                unit: "шт",
+                stock: 5,
+                desc: "Лаконичный сливник из утолщённого боросиликатного стекла с гранёным основанием.",
+                details: {
+                    featureLabel: "Особенности",
+                    purpose: "Чёткий слив без подтёков, ненагревающаяся ручка.",
+                    material: "Высокотермостойкое стекло: устойчиво к термошоку, подходит для подогрева на открытом огне.",
+                    volume: "350 мл",
+                    set: "Сливник."
+                },
+                image: "assets/products/chahai-square.jpeg",
+                img: "Фото посуды"
+            },
+            {
+                id: 9,
+                title: "Чахай «Молоточковая фактура»",
+                category: "dishes",
+                price: 750,
+                unit: "шт",
+                stock: 5,
+                desc: "Сливник из утолщённого термостойкого стекла с фактурной рельефной поверхностью и янтарной ручкой.",
+                details: {
+                    featureLabel: "Особенности",
+                    purpose: "Рельефная фактура (锤纹), удобная янтарная ручка, устойчивая расширяющаяся книзу форма и аккуратный носик.",
+                    material: "Высокотермостойкое боросиликатное стекло (高硼硅玻璃).",
+                    volume: "450 мл",
+                    set: "Сливник."
+                },
+                image: "assets/products/chahai-hammered-texture.jpeg",
+                img: "Фото посуды"
+            }
         ];
 
         const heroQuotes = [
@@ -2109,7 +2162,7 @@
 
             if (product.details?.material) {
                 html += `<div style="background: var(--tag-bg); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
-                        <p><strong>★ Назначение:</strong> ${product.details.purpose}</p>
+                        <p><strong>★ ${product.details.featureLabel || 'Назначение'}:</strong> ${product.details.purpose}</p>
                         <p><strong>★ Материал:</strong> ${product.details.material}</p>
                         <p><strong>★ Объём:</strong> ${product.details.volume}</p>
                     </div>
