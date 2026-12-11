@@ -2062,6 +2062,32 @@
                     "assets/products/xiao-fa-tuo-4.jpg"
                 ],
                 img: "Фото чая"
+            },
+            {
+                id: 11,
+                title: "Шэн Пуэр «Сягуань Цзя Цзи» (下关沱茶 甲级, Xiàguān Jiǎjí Tuóchá)",
+                category: "puer",
+                price: 650,
+                unit: "шт",
+                stock: 5,
+                desc: "Классическая точа грейда «Цзя Цзи» первого класса от фабрики Сягуань с выразительным дымно-травяным профилем и уже заметной выдержкой.",
+                details: {
+                    state: "Мощный бодрящий тонус, прилив энергии (Ча Ци), ясность мысли и собранность.",
+                    aroma: "Выраженный дымный, с нотами подсушенных луговых трав, лёгкого печного дыма и сухофруктов.",
+                    taste: "Насыщенный, плотный, со строгой благородной горчинкой, переходящей в сочную и долгоиграющую сладость (хуэйгань).",
+                    origin: "Китай, провинция Юньнань, округ Дали. Сырьё — юньнаньский крупнолистовой маоча.",
+                    pressedDate: "24 декабря 2019 г. (партия 201901); выдержка около 7 лет, подходит для дальнейшего хранения.",
+                    brew: "Вода 90–95°C; 5–6 г на 150 мл; 8–10+ проливов. Заваривайте в гайвани или чайнике.",
+                    guide: "Быстрая промывка и прогрев листа. Первый пролив — 5–8 секунд, далее добавляйте по 5 секунд с каждым проливом."
+                },
+                image: "assets/products/xiaguan-jiaji-5.jpg",
+                photos: [
+                    "assets/products/xiaguan-jiaji-5.jpg",
+                    "assets/products/xiaguan-jiaji-6.jpg",
+                    "assets/products/xiaguan-jiaji-7.jpg",
+                    "assets/products/xiaguan-jiaji-8.jpg"
+                ],
+                img: "Фото чая"
             }
         ];
 
@@ -2261,12 +2287,12 @@
                     </div>
                     <p><strong>Комплектация:</strong> ${product.details.set}</p>
                 `;
-            } else if (product.details?.aftertaste) {
+            } else if (product.details?.origin) {
                 html += `<div style="background: var(--tag-bg); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
                         <p><strong>★ Состояние:</strong> ${product.details.state}</p>
                         <p><strong>★ Аромат:</strong> ${product.details.aroma}</p>
                         <p><strong>★ Вкус:</strong> ${product.details.taste}</p>
-                        <p><strong>★ Послевкусие:</strong> ${product.details.aftertaste}</p>
+                        ${product.details.aftertaste ? `<p><strong>★ Послевкусие:</strong> ${product.details.aftertaste}</p>` : ''}
                         <p><strong>★ Происхождение:</strong> ${product.details.origin}</p>
                         <p><strong>★ Дата прессовки:</strong> ${product.details.pressedDate}</p>
                     </div>
