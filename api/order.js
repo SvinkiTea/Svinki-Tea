@@ -11,7 +11,8 @@ const CATALOG = {
     9: { title: 'Чахай «Молоточковая фактура»', price: 750, unit: 'шт', stock: 5 },
     10: { title: 'Шу Пуэр «Сяо Фа То»', price: 650, unit: 'шт', stock: 5 },
     11: { title: 'Шэн Пуэр «Сягуань Цзя Цзи»', price: 650, unit: 'шт', stock: 5 },
-    12: { title: 'Шило для пуэра', price: 180, unit: 'шт', stock: 5 }
+    12: { title: 'Шило для пуэра', price: 180, unit: 'шт', stock: 5 },
+    13: { title: 'Чайный сет «Пение птиц и аромат цветов»', price: 3600, unit: 'шт', stock: 1 }
 };
 
 function cleanText(value, maxLength) {
