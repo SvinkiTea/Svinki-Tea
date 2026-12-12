@@ -238,6 +238,27 @@
             object-fit: cover;
         }
 
+        .product-video-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            min-height: 38px;
+            margin-top: 0.7rem;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .product-video-link:hover {
+            background: var(--peach);
+            color: var(--accent-hover);
+        }
+
         .product-info {
             padding: 1.2rem;
             display: flex;
@@ -2135,6 +2156,7 @@
                     "assets/products/birdsong-tea-set-12.jpg",
                     "assets/products/birdsong-tea-set-13.jpg"
                 ],
+                videoUrl: "https://disk.yandex.ru/i/xtX-yJYpuYUEVA",
                 img: "Фото посуды"
             }
         ];
@@ -2225,10 +2247,14 @@
                     `).join('')}
                 </div>`
                 : '';
+            const videoLink = product.videoUrl
+                ? `<a class="product-video-link" href="${product.videoUrl}" target="_blank" rel="noopener noreferrer" aria-label="Открыть видео товара в новой вкладке">▶ Смотреть видео товара</a>`
+                : '';
 
             return `<div class="modal-product-gallery">
                 <img class="modal-product-image" id="modal-product-main-image" src="${photos[0]}" alt="${product.title}">
                 ${thumbnails}
+                ${videoLink}
             </div>`;
         }
 
