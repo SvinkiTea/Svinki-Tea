@@ -2088,6 +2088,28 @@
                     "assets/products/xiaguan-jiaji-8.jpg"
                 ],
                 img: "Фото чая"
+            },
+            {
+                id: 12,
+                title: "Шило для пуэра",
+                category: "dishes",
+                price: 180,
+                unit: "шт",
+                stock: 5,
+                details: {
+                    specs: [
+                        { label: "Материалы", value: "Натуральное розовое дерево (палисандр) и латунь." },
+                        { label: "Место производства", value: "Чаочжоу, провинция Гуандун, Китай." },
+                        { label: "Тип изготовления", value: "Ручная работа." },
+                        { label: "Конструкция", value: "Деревянный футляр-рукоять с резьбовым соединением и латунным кольцом для защиты лезвия." }
+                    ]
+                },
+                image: "assets/products/puer-needle-9.jpg",
+                photos: [
+                    "assets/products/puer-needle-9.jpg",
+                    "assets/products/puer-needle-10.jpg"
+                ],
+                img: "Фото посуды"
             }
         ];
 
@@ -2237,7 +2259,7 @@
                                 <span class="product-stock${lowStockClass}">${formatStock(product)}</span>
                             </div>
                             <h3 class="product-title" role="button" tabindex="0" onclick="openProductModal(${product.id})" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openProductModal(${product.id}); }">${product.title}</h3>
-                            <p class="product-desc">${product.desc}</p>
+                            ${product.desc ? `<p class="product-desc">${product.desc}</p>` : ''}
                             <div class="product-footer">
                                 <span class="product-price-wrap">
                                     <span class="product-price">${product.price} ₽</span>
@@ -2277,9 +2299,15 @@
             document.getElementById('modal-stock').innerText = `В наличии: ${getStockDescription(product)}`;
             
             let html = renderProductGallery(product);
-            html += `<p style="margin-bottom: 1rem; font-weight: 500; color: var(--text-main);">${product.desc}</p>`;
+            if (product.desc) {
+                html += `<p style="margin-bottom: 1rem; font-weight: 500; color: var(--text-main);">${product.desc}</p>`;
+            }
 
-            if (product.details?.material) {
+            if (product.details?.specs) {
+                html += `<div style="background: var(--tag-bg); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                    ${product.details.specs.map(spec => `<p><strong>★ ${spec.label}:</strong> ${spec.value}</p>`).join('')}
+                </div>`;
+            } else if (product.details?.material) {
                 html += `<div style="background: var(--tag-bg); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
                         <p><strong>★ ${product.details.featureLabel || 'Назначение'}:</strong> ${product.details.purpose}</p>
                         <p><strong>★ Материал:</strong> ${product.details.material}</p>
