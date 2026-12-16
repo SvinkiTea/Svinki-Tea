@@ -2350,6 +2350,31 @@
                     "assets/products/coffee-oolong-29.jpg"
                 ],
                 img: "Фото чая"
+            },
+            {
+                id: 23,
+                title: "Жасминовый зелёный чай «Моли Хуа Ча» (茉莉花茶, Mòlì Huāchá)",
+                category: "green",
+                price: 755,
+                unit: "коробка (6 порций)",
+                priceUnit: "за коробку (6 порций)",
+                cartUnit: "за коробку (6 порций)",
+                stockDescription: "2 коробки по 6 порций",
+                stock: 2,
+                desc: "Классический китайский жасминовый чай, изготовленный по традиционной технологии естественной ароматизации. База из зелёного чая выдерживается со свежесобранными бутонами жасмина, впитывая природные эфирные масла цветов.",
+                details: {
+                    state: "Мягкая бодрость и эмоциональное расслабление. Жасминовый аромат помогает снять стресс и ментальное напряжение, сохраняя ясность ума и лёгкую концентрацию.",
+                    brew: "Вода 80–85°C; около 5–6 г на 150 мл. Заваривайте в гайвани или стеклянном чайнике.",
+                    aroma: "Насыщенный, прохладный и свежий, с доминирующими нотами цветущего жасмина.",
+                    taste: "Мягкий, округлый и освежающий: баланс травянистой свежести зелёного листа и естественной цветочной сладости.",
+                    guide: "Не используйте крутой кипяток, чтобы не обжечь лист. Первый пролив — 5–10 секунд, далее добавляйте по 5 секунд к каждому следующему проливу."
+                },
+                image: "assets/products/jasmine-moli-hua-cha-30.jpg",
+                photos: [
+                    "assets/products/jasmine-moli-hua-cha-30.jpg",
+                    "assets/products/jasmine-moli-hua-cha-31.jpg"
+                ],
+                img: "Фото чая"
             }
         ];
 
@@ -2412,10 +2437,16 @@
         }
 
         function getProductUnit(product) {
+            if (product.priceUnit) return product.priceUnit;
             return product.unit === 'шт' ? 'за штуку' : `за ${product.unit}`;
         }
 
+        function getCartUnit(product) {
+            return product.cartUnit || product.unit;
+        }
+
         function getStockDescription(product) {
+            if (product.stockDescription) return product.stockDescription;
             return product.unit === 'шт'
                 ? `${product.stock} шт.`
                 : `${product.stock} уп. по ${product.unit}`;
@@ -2724,7 +2755,7 @@
                     <article class="cart-item">
                         <div class="cart-item-main">
                             <strong class="cart-item-title">${item.title}</strong>
-                            <span class="cart-item-meta">${formatPrice(item.price)} ₽ за ${item.unit}</span>
+                            <span class="cart-item-meta">${formatPrice(item.price)} ₽ ${getCartUnit(item)}</span>
                             <div class="cart-item-controls">
                                 <div class="quantity-control" aria-label="Количество товара: ${item.title}">
                                     <button class="quantity-btn" type="button" onclick="changeQuantity(${item.id}, -1)" aria-label="Уменьшить количество ${item.title}">−</button>
