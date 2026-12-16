@@ -1777,6 +1777,7 @@
                     <button class="filter-btn" type="button" onclick="filterCategory('puer', this)">Шу и шен пуэр</button>
                     <button class="filter-btn" type="button" onclick="filterCategory('oolong', this)">Улуны</button>
                     <button class="filter-btn" type="button" onclick="filterCategory('green', this)">Зелёный чай</button>
+                    <button class="filter-btn" type="button" onclick="filterCategory('white', this)">Белый чай</button>
                     <button class="filter-btn" type="button" onclick="filterCategory('dishes', this)">Посуда</button>
                 </div>
                 <label class="sort-control" for="sort-products">
@@ -1960,7 +1961,7 @@
             {
                 id: 24,
                 title: "Юньнаньский белый чай Я Бао «Почки Древних Деревьев» (粉芽苞)",
-                category: "green",
+                category: "white",
                 price: 100,
                 unit: "15 г",
                 stock: 10,
@@ -2588,7 +2589,7 @@
         }
 
         function getCategoryName(category) {
-            const names = { puer: 'Пуэр', oolong: 'Улун', green: 'Зелёный чай', dishes: 'Посуда' };
+            const names = { puer: 'Пуэр', oolong: 'Улун', green: 'Зелёный чай', white: 'Белый чай', dishes: 'Посуда' };
             return names[category] || category;
         }
 
