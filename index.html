@@ -2546,9 +2546,10 @@
         function renderProducts() {
             const grid = document.getElementById('products-grid');
             const catalogCount = document.getElementById('catalog-count');
-            let filtered = currentFilter === 'all'
+            let filtered = (currentFilter === 'all'
                 ? [...products]
-                : products.filter(product => product.category === currentFilter);
+                : products.filter(product => product.category === currentFilter))
+                .filter(product => Boolean(product.image));
 
             if (currentSort === 'price-asc') {
                 filtered.sort((first, second) => first.price - second.price);
@@ -2613,7 +2614,7 @@
             
             let html = renderProductGallery(product);
             if (product.variants) {
-                html += `<section class="pack-choice"><div class="pack-choice-heading"><strong>Выберите упаковку</strong><span>Фиксированный вес и цена</span></div><div class="pack-options">${product.variants.map((variant, index) => `<button type="button" class="pack-option${index === 0 ? ' selected' : ''}" onclick="selectPack(${index})"><span>${variant.label}</span><strong>${formatPrice(variant.price)} ₽</strong><small>${variant.stock} в наличии</small></button>`).join('')}</div></section>`;
+                html += `<section class="pack-choice"><div class="pack-choice-heading"><strong>Выберите упаковку</strong></div><div class="pack-options">${product.variants.map((variant, index) => `<button type="button" class="pack-option${index === 0 ? ' selected' : ''}" onclick="selectPack(${index})"><span>${variant.label}</span><strong>${formatPrice(variant.price)} ₽</strong><small>${variant.stock} в наличии</small></button>`).join('')}</div></section>`;
                 window.selectedPackIndex = 0;
             }
             if (product.desc) {
