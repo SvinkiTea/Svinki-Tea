@@ -14,7 +14,8 @@ const CATALOG = {
     12: { title: 'Шило для пуэра', price: 180, unit: 'шт', stock: 5 },
     13: { title: 'Чайный сет «Пение птиц и аромат цветов»', price: 3600, unit: 'шт', stock: 1 },
     14: { title: 'Улун «Габа Да Хун Пао»', price: 850, unit: 'шт', stock: 4 },
-    15: { title: 'Пробник Улун «Габа Да Хун Пао»', price: 100, unit: '11 г', stock: 36 }
+    15: { title: 'Пробник Улун «Габа Да Хун Пао»', price: 100, unit: '11 г', stock: 36 },
+    16: { title: 'Чайный сет из нефритового фарфора «Си Ши»', price: 1550, unit: 'шт', stock: 2 }
 };
 
 function cleanText(value, maxLength) {
