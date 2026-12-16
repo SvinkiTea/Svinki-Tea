@@ -21,7 +21,8 @@ const CATALOG = {
     19: { title: 'Гайвань из грубой керамики «Очарование гор и вод»', price: 750, unit: 'шт', stock: 2 },
     20: { title: 'Гайвань из грубой керамики «Горы и воды»', price: 750, unit: 'шт', stock: 1 },
     21: { title: 'Чайный сет «Взмывающий дракон»', price: 1430, unit: 'шт', stock: 2 },
-    22: { title: 'Кофейный Улун «Coffee Oolong»', price: 140, unit: '10 г', stock: 10 }
+    22: { title: 'Кофейный Улун «Coffee Oolong»', price: 140, unit: '10 г', stock: 10 },
+    23: { title: 'Жасминовый зелёный чай «Моли Хуа Ча»', price: 755, unit: 'коробка (6 порций)', orderUnitPlural: 'коробки (по 6 порций)', stock: 2 }
 };
 
 function cleanText(value, maxLength) {
@@ -29,6 +30,10 @@ function cleanText(value, maxLength) {
         .replace(/[\r\n]+/g, ' ')
         .trim()
         .slice(0, maxLength);
+}
+
+function getOrderUnit(item) {
+    return item.quantity > 1 && item.orderUnitPlural ? item.orderUnitPlural : item.unit;
 }
 
 function createOrderItems(cart) {
@@ -83,7 +88,7 @@ export default async function handler(req, res) {
     message += '📦 Товары:\n';
 
     orderItems.forEach(item => {
-        message += `- ${item.title} (${item.quantity} ${item.unit}) — ${item.price * item.quantity} ₽\n`;
+        message += `- ${item.title} (${item.quantity} ${getOrderUnit(item)}) — ${item.price * item.quantity} ₽\n`;
     });
 
     message += `\n💰 Итого: ${total} ₽`;
