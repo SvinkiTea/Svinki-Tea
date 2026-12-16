@@ -16,7 +16,8 @@ const CATALOG = {
     14: { title: 'Улун «Габа Да Хун Пао»', price: 850, unit: 'шт', stock: 4 },
     15: { title: 'Пробник Улун «Габа Да Хун Пао»', price: 100, unit: '11 г', stock: 36 },
     16: { title: 'Чайный сет из нефритового фарфора «Си Ши»', price: 1550, unit: 'шт', stock: 2 },
-    17: { title: 'Дорожный чайный набор «Дракон Процветания»', price: 1650, unit: 'шт', stock: 2 }
+    17: { title: 'Дорожный чайный набор «Дракон Процветания»', price: 1650, unit: 'шт', stock: 2 },
+    18: { title: 'Дорожный чайный набор из белого фарфора «Магнолия»', price: 1350, unit: 'шт', stock: 3 }
 };
 
 function cleanText(value, maxLength) {
