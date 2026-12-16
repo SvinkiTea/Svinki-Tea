@@ -20,7 +20,8 @@ const CATALOG = {
     18: { title: 'Дорожный чайный набор из белого фарфора «Магнолия»', price: 1350, unit: 'шт', stock: 3 },
     19: { title: 'Гайвань из грубой керамики «Очарование гор и вод»', price: 750, unit: 'шт', stock: 2 },
     20: { title: 'Гайвань из грубой керамики «Горы и воды»', price: 750, unit: 'шт', stock: 1 },
-    21: { title: 'Чайный сет «Взмывающий дракон»', price: 1430, unit: 'шт', stock: 2 }
+    21: { title: 'Чайный сет «Взмывающий дракон»', price: 1430, unit: 'шт', stock: 2 },
+    22: { title: 'Кофейный Улун «Coffee Oolong»', price: 140, unit: '10 г', stock: 10 }
 };
 
 function cleanText(value, maxLength) {

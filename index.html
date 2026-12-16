@@ -2323,6 +2323,33 @@
                 image: "assets/products/soaring-dragon-tea-set.jpg",
                 photos: ["assets/products/soaring-dragon-tea-set.jpg"],
                 img: "Фото посуды"
+            },
+            {
+                id: 22,
+                title: "Кофейный Улун «Coffee Oolong» (咖啡乌龙)",
+                category: "oolong",
+                price: 140,
+                unit: "10 г",
+                stock: 10,
+                desc: "Купаж сильнопрожаренного сферического улуна из Аньси и дроблёных обжаренных кофейных зёрен. Натуральный состав: только чай и кофе, без искусственных ароматизаторов.",
+                details: {
+                    state: "Бодрость, концентрация, ментальная ясность и мягкий тонус.",
+                    aroma: "Насыщенный кофейно-карамельный, с нотами угольной обжарки и улунским шлейфом.",
+                    taste: "Плотный, бархатистый, с выразительной кофейной горчинкой и сладковатым карамельно-ореховым послевкусием.",
+                    aftertaste: "Сладковатое карамельно-ореховое послевкусие.",
+                    format: "Рассыпной купаж сферически скрученного улуна и дроблёного кофейного зерна.",
+                    origin: "Китай, провинция Фуцзянь, уезд Аньси, посёлок Сипин.",
+                    dateLabel: "Дата производства",
+                    pressedDate: "6 августа 2026 г.",
+                    brew: "Вода 90–95°C; 5–6 г на 150–200 мл; 5–7 проливов. Заваривайте в гайвани или чайнике.",
+                    guide: "Быстрая промывка: слейте воду через 3–5 секунд. Первый пролив — 10–15 секунд, далее увеличивайте время на 5–10 секунд."
+                },
+                image: "assets/products/coffee-oolong-28.jpg",
+                photos: [
+                    "assets/products/coffee-oolong-28.jpg",
+                    "assets/products/coffee-oolong-29.jpg"
+                ],
+                img: "Фото чая"
             }
         ];
 
@@ -2534,8 +2561,9 @@
                         <p><strong>★ Аромат:</strong> ${product.details.aroma}</p>
                         <p><strong>★ Вкус:</strong> ${product.details.taste}</p>
                         ${product.details.aftertaste ? `<p><strong>★ Послевкусие:</strong> ${product.details.aftertaste}</p>` : ''}
+                        ${product.details.format ? `<p><strong>★ Формат:</strong> ${product.details.format}</p>` : ''}
                         <p><strong>★ Происхождение:</strong> ${product.details.origin}</p>
-                        <p><strong>★ Дата прессовки:</strong> ${product.details.pressedDate}</p>
+                        <p><strong>★ ${product.details.dateLabel || 'Дата прессовки'}:</strong> ${product.details.pressedDate}</p>
                     </div>
                     <p><strong>Заваривание:</strong> ${product.details.brew}</p>
                     <p><strong>Рекомендация:</strong> ${product.details.guide}</p>
