@@ -142,7 +142,8 @@ const CATALOG = {
             { label: '100 г', price: 440, stock: 1 }
         ]
     },
-    47: { title: 'Красный чай Чжэншань Сяочжун «Лапсанг Сушонг»', price: 755, unit: 'коробка (6 порций)', orderUnitPlural: 'коробки (по 6 порций)', stock: 2 }
+    47: { title: 'Красный чай Чжэншань Сяочжун «Лапсанг Сушонг»', price: 755, unit: 'коробка (6 порций)', orderUnitPlural: 'коробки (по 6 порций)', stock: 2 },
+    48: { title: 'Красный чай «Блинчик Дянь Хуна» (滇红香饼, Diānhóng Xiāng Bǐng)', price: 550, unit: 'шт', stock: 5 }
 };
 
 function cleanText(value, maxLength) {
