@@ -159,6 +159,14 @@ const CATALOG = {
             { label: '50 г', price: 380, stock: 2 },
             { label: '100 г', price: 750, stock: 1 }
         ]
+    },
+    51: {
+        title: 'Выдержанный фуцзяньский белый чай Шоу Мэй «Брови Долголетия» (寿眉)',
+        variants: [
+            { label: '15 г', price: 170, stock: 10 },
+            { label: '25 г', price: 270, stock: 6 },
+            { label: '50 г', price: 520, stock: 2 }
+        ]
     }
 };
 
