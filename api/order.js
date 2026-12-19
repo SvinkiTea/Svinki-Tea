@@ -143,7 +143,14 @@ const CATALOG = {
         ]
     },
     47: { title: 'Красный чай Чжэншань Сяочжун «Лапсанг Сушонг»', price: 755, unit: 'коробка (6 порций)', orderUnitPlural: 'коробки (по 6 порций)', stock: 2 },
-    48: { title: 'Красный чай «Блинчик Дянь Хуна» (滇红香饼, Diānhóng Xiāng Bǐng)', price: 550, unit: 'шт', stock: 5 }
+    48: { title: 'Красный чай «Блинчик Дянь Хуна» (滇红香饼, Diānhóng Xiāng Bǐng)', price: 550, unit: 'шт', stock: 5 },
+    49: {
+        title: 'Зелёный чай «Люшань Юнь У» (高山云雾绿茶, Gāoshān Yún Wù Lǜ Chá — «Высокогорный Облако и Туман»)',
+        variants: [
+            { label: '15 г', price: 100, stock: 6 },
+            { label: '25 г', price: 160, stock: 1 }
+        ]
+    }
 };
 
 function cleanText(value, maxLength) {
