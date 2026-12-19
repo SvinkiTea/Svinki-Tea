@@ -132,6 +132,15 @@ const CATALOG = {
             { label: '25 г', price: 250, stock: 6 },
             { label: '50 г', price: 500, stock: 1 }
         ]
+    },
+    46: {
+        title: 'Красный чай Дяньхун Цзинь Ло «Золотая Улитка»',
+        variants: [
+            { label: '15 г', price: 70, stock: 10 },
+            { label: '25 г', price: 120, stock: 6 },
+            { label: '50 г', price: 230, stock: 2 },
+            { label: '100 г', price: 440, stock: 1 }
+        ]
     }
 };
 
