@@ -83,6 +83,14 @@ const CATALOG = {
             { label: '15 г', price: 180, stock: 6 },
             { label: '25 г', price: 290, stock: 6 }
         ]
+    },
+    38: {
+        title: 'Улун «Да Хун Пао» (Большой красный халат)',
+        variants: [
+            { label: '15 г', price: 165, stock: 5 },
+            { label: '25 г', price: 275, stock: 3 },
+            { label: '50 г', price: 450, stock: 1 }
+        ]
     }
 };
 
