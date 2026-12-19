@@ -76,7 +76,14 @@ const CATALOG = {
     33: { title: 'Шу Пуэр Dayi 7572', price: 1450, unit: 'шт', stock: 2 },
     34: { title: 'Шу Пуэр «Лао Тунчжи 908»', price: 70, unit: 'шт (8 г)', stock: 30 },
     35: { title: 'Шэн Пуэр «Лао Тунчжи 918»', price: 70, unit: 'шт (8 г)', stock: 30 },
-    36: { title: 'Смола пуэра «Ассорти Ча Гао»', price: 150, unit: 'набор', orderUnitPlural: 'набора', stock: 9 }
+    36: { title: 'Смола пуэра «Ассорти Ча Гао»', price: 150, unit: 'набор', orderUnitPlural: 'набора', stock: 9 },
+    37: {
+        title: 'Габа Улун «Вулканический Золотой»',
+        variants: [
+            { label: '15 г', price: 180, stock: 6 },
+            { label: '25 г', price: 290, stock: 6 }
+        ]
+    }
 };
 
 function cleanText(value, maxLength) {
