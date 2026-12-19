@@ -141,7 +141,8 @@ const CATALOG = {
             { label: '50 г', price: 230, stock: 2 },
             { label: '100 г', price: 440, stock: 1 }
         ]
-    }
+    },
+    47: { title: 'Красный чай Чжэншань Сяочжун «Лапсанг Сушонг»', price: 755, unit: 'коробка (6 порций)', orderUnitPlural: 'коробки (по 6 порций)', stock: 2 }
 };
 
 function cleanText(value, maxLength) {
