@@ -86,7 +86,8 @@ const CATALOG = {
             { label: '25 г', price: 275, stock: 3 },
             { label: '50 г', price: 450, stock: 1 }
         ]
-    }
+    },
+    39: { title: 'Улун «Да Хун Пао» порционный', price: 50, unit: 'пакетик (~7–8 г)', orderUnitPlural: 'пакетика (~7–8 г)', stock: 20 }
 };
 
 function cleanText(value, maxLength) {
