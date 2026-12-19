@@ -150,6 +150,15 @@ const CATALOG = {
             { label: '15 г', price: 100, stock: 6 },
             { label: '25 г', price: 160, stock: 1 }
         ]
+    },
+    50: {
+        title: 'Зелёный чай Юэчжоу Лунцзин «Колодец Дракона» (越州龙井, Yuèzhōu Lóngjǐng)',
+        variants: [
+            { label: '15 г', price: 120, stock: 10 },
+            { label: '25 г', price: 190, stock: 6 },
+            { label: '50 г', price: 380, stock: 2 },
+            { label: '100 г', price: 750, stock: 1 }
+        ]
     }
 };
 
