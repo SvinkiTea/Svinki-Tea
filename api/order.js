@@ -9,7 +9,6 @@ const CATALOG = {
     7: { title: 'Гайвань из фарфора «Бараний жир»', price: 800, unit: 'шт', stock: 5 },
     8: { title: 'Чахай «Квадрат»', price: 650, unit: 'шт', stock: 5 },
     9: { title: 'Чахай «Молоточковая фактура»', price: 750, unit: 'шт', stock: 5 },
-    10: { title: 'Шу Пуэр «Сяо Фа То»', price: 650, unit: 'шт', stock: 5 },
     11: { title: 'Шэн Пуэр «Сягуань Цзя Цзи»', price: 650, unit: 'шт', stock: 5 },
     12: { title: 'Шило для пуэра', price: 180, unit: 'шт', stock: 5 },
     13: { title: 'Чайный сет «Пение птиц и аромат цветов»', price: 3600, unit: 'шт', stock: 1 },
@@ -22,7 +21,61 @@ const CATALOG = {
     20: { title: 'Гайвань из грубой керамики «Горы и воды»', price: 750, unit: 'шт', stock: 1 },
     21: { title: 'Чайный сет «Взмывающий дракон»', price: 1430, unit: 'шт', stock: 2 },
     22: { title: 'Кофейный Улун «Coffee Oolong»', price: 140, unit: '10 г', stock: 10 },
-    23: { title: 'Жасминовый зелёный чай «Моли Хуа Ча»', price: 755, unit: 'коробка (6 порций)', orderUnitPlural: 'коробки (по 6 порций)', stock: 2 }
+    23: { title: 'Жасминовый зелёный чай «Моли Хуа Ча»', price: 755, unit: 'коробка (6 порций)', orderUnitPlural: 'коробки (по 6 порций)', stock: 2 },
+    24: {
+        title: 'Юньнаньский белый чай Я Бао «Почки Древних Деревьев»',
+        variants: [
+            { label: '15 г', price: 100, stock: 10 },
+            { label: '25 г', price: 160, stock: 6 },
+            { label: '50 г', price: 310, stock: 2 },
+            { label: '100 г', price: 600, stock: 1 }
+        ]
+    },
+    25: {
+        title: 'Белый чай Бай Хао Инь Чжэнь «Серебряные Иглы»',
+        variants: [
+            { label: '15 г', price: 110, stock: 10 },
+            { label: '25 г', price: 170, stock: 6 },
+            { label: '50 г', price: 330, stock: 2 },
+            { label: '100 г', price: 650, stock: 1 }
+        ]
+    },
+    26: {
+        title: 'Юньнаньский белый чай Юэ Гуан Бхай «Лунный Свет»',
+        variants: [
+            { label: '15 г', price: 80, stock: 10 },
+            { label: '25 г', price: 130, stock: 6 },
+            { label: '50 г', price: 240, stock: 2 },
+            { label: '100 г', price: 470, stock: 1 }
+        ]
+    },
+    27: {
+        title: 'Тайваньская Габа Улун «Chengse Jiaye»',
+        variants: [
+            { label: '15 г', price: 190, stock: 5 },
+            { label: '25 г', price: 300, stock: 3 }
+        ]
+    },
+    28: {
+        title: 'Тайваньская Габа Улун «Wulong Jiaye»',
+        variants: [
+            { label: '15 г', price: 190, stock: 10 },
+            { label: '25 г', price: 300, stock: 6 }
+        ]
+    },
+    29: {
+        title: 'Тайваньская Габа Улун «Red Jiaye»',
+        variants: [
+            { label: '15 г', price: 190, stock: 5 },
+            { label: '25 г', price: 300, stock: 3 }
+        ]
+    },
+    30: { title: 'Шу Пуэр «Сяо Фа То»', price: 650, unit: 'шт', stock: 5 },
+    31: { title: 'Шэн Пуэр «Сягуань Тэ Цзи Точа»', price: 600, unit: 'шт', stock: 5 },
+    32: { title: 'Шу Пуэр Dayi «V93»', price: 500, unit: 'шт', stock: 5 },
+    33: { title: 'Шу Пуэр Dayi 7572', price: 1450, unit: 'шт', stock: 2 },
+    34: { title: 'Шу Пуэр «Лао Тунчжи 908»', price: 70, unit: 'шт (8 г)', stock: 30 },
+    35: { title: 'Шэн Пуэр «Лао Тунчжи 918»', price: 70, unit: 'шт (8 г)', stock: 30 }
 };
 
 function cleanText(value, maxLength) {
@@ -45,14 +98,37 @@ function createOrderItems(cart) {
     for (const requestedItem of cart) {
         const id = Number(requestedItem?.id);
         const quantity = Number(requestedItem?.quantity);
+        const variantIndex = requestedItem?.variantIndex;
         const product = CATALOG[id];
 
-        if (!product || usedIds.has(id) || !Number.isInteger(quantity) || quantity < 1 || quantity > product.stock) {
+        if (!product || !Number.isInteger(quantity) || quantity < 1) {
             return null;
         }
 
-        usedIds.add(id);
-        orderItems.push({ ...product, quantity });
+        let chosen = product;
+
+        if (product.variants) {
+            if (!Number.isInteger(variantIndex) || variantIndex < 0 || variantIndex >= product.variants.length) {
+                return null;
+            }
+            const variant = product.variants[variantIndex];
+            chosen = { title: product.title, price: variant.price, unit: variant.label, stock: variant.stock };
+        }
+
+        const lineKey = `${id}:${chosen === product ? -1 : variantIndex}`;
+
+        if (usedIds.has(lineKey) || quantity > chosen.stock) {
+            return null;
+        }
+
+        usedIds.add(lineKey);
+        orderItems.push({
+            title: chosen.title,
+            price: chosen.price,
+            unit: chosen.unit,
+            ...(product.orderUnitPlural ? { orderUnitPlural: product.orderUnitPlural } : {}),
+            quantity
+        });
     }
 
     return orderItems;
