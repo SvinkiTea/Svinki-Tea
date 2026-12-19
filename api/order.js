@@ -95,7 +95,8 @@ const CATALOG = {
             { label: '25 г', price: 210, stock: 2 },
             { label: '50 г', price: 360, stock: 1 }
         ]
-    }
+    },
+    41: { title: 'Улун «Те Гуань Инь» Нун Сян порционный', price: 45, unit: 'пакетик (~7–8 г)', orderUnitPlural: 'пакетика (~7–8 г)', stock: 43 }
 };
 
 function cleanText(value, maxLength) {
