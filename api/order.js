@@ -167,7 +167,8 @@ const CATALOG = {
             { label: '25 г', price: 270, stock: 6 },
             { label: '50 г', price: 520, stock: 2 }
         ]
-    }
+    },
+    52: { title: 'Чайный питомец «Золотая свинка» (Ча Чун / 茶宠)', price: 350, unit: 'шт', stock: 4 }
 };
 
 function cleanText(value, maxLength) {
