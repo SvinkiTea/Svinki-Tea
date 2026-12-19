@@ -124,6 +124,14 @@ const CATALOG = {
             { label: '25 г', price: 220, stock: 2 },
             { label: '50 г', price: 380, stock: 1 }
         ]
+    },
+    45: {
+        title: 'Красный чай Инде Инхун №9',
+        variants: [
+            { label: '15 г', price: 150, stock: 6 },
+            { label: '25 г', price: 250, stock: 6 },
+            { label: '50 г', price: 500, stock: 1 }
+        ]
     }
 };
 

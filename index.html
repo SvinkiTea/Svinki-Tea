@@ -1778,6 +1778,7 @@
                     <button class="filter-btn" type="button" onclick="filterCategory('oolong', this)">Улуны</button>
                     <button class="filter-btn" type="button" onclick="filterCategory('green', this)">Зелёный чай</button>
                     <button class="filter-btn" type="button" onclick="filterCategory('white', this)">Белый чай</button>
+                    <button class="filter-btn" type="button" onclick="filterCategory('red', this)">Красный чай</button>
                     <button class="filter-btn" type="button" onclick="filterCategory('dishes', this)">Посуда</button>
                 </div>
                 <label class="sort-control" for="sort-products">
@@ -2728,6 +2729,36 @@
                 img: "Фото чая"
             },
             {
+                id: 45,
+                title: "Красный чай Инде Инхун №9 (Yinghong №9, 英红九号)",
+                category: "red",
+                price: 150,
+                unit: "15 г",
+                stock: 6,
+                variants: [
+                    { label: "15 г", price: 150, stock: 6 },
+                    { label: "25 г", price: 250, stock: 6 },
+                    { label: "50 г", price: 500, stock: 1 }
+                ],
+                desc: "Знаменитый гуандунский красный чай из отборного крупнолистового сырья. Плотный, тёплый и мягкий в заваривании профиль без резкой терпкости.",
+                details: {
+                    state: "Мягкий согревающий и тонизирующий эффект, снимает усталость и даёт ровную, уютную концентрацию.",
+                    aroma: "Яркий и обволакивающий, фруктово-медовый — спелые ягоды, сухофрукты и лёгкий тон сдобной выпечки.",
+                    taste: "Плотный, густой и бархатистый — медовая сладость, сочные фруктовые оттенки и долгое чистое послевкусие без жёсткой горечи.",
+                    origin: "Китай, провинция Гуандун, г. Индэ (сорт из местного крупнолистового листа, уровень «почка и два листочка»).",
+                    dateLabel: "Дата выпуска",
+                    pressedDate: "27 сентября 2026 г.",
+                    brew: "Вода 90°C; ~5–6 г на 150 мл (гайвань или чайник).",
+                    guide: "Быстрая промывка 3–5 секунд. Первый пролив — 5 секунд, далее +5 секунд с каждым следующим проливом."
+                },
+                image: "assets/products/yinghong-9-1.jpg",
+                photos: [
+                    "assets/products/yinghong-9-1.jpg",
+                    "assets/products/yinghong-9-2.jpg"
+                ],
+                img: "Фото чая"
+            },
+            {
                 id: 16,
                 title: "Чайный сет из нефритового фарфора «Си Ши» (羊脂玉西施壶)",
                 category: "dishes",
@@ -3102,7 +3133,7 @@
         }
 
         function getCategoryName(category) {
-            const names = { puer: 'Пуэр', oolong: 'Улун', green: 'Зелёный чай', white: 'Белый чай', dishes: 'Посуда' };
+            const names = { puer: 'Пуэр', oolong: 'Улун', green: 'Зелёный чай', white: 'Белый чай', red: 'Красный чай', dishes: 'Посуда' };
             return names[category] || category;
         }
 
