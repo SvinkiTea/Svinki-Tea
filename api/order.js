@@ -87,7 +87,15 @@ const CATALOG = {
             { label: '50 г', price: 450, stock: 1 }
         ]
     },
-    39: { title: 'Улун «Да Хун Пао» порционный', price: 50, unit: 'пакетик (~7–8 г)', orderUnitPlural: 'пакетика (~7–8 г)', stock: 20 }
+    39: { title: 'Улун «Да Хун Пао» порционный', price: 50, unit: 'пакетик (~7–8 г)', orderUnitPlural: 'пакетика (~7–8 г)', stock: 20 },
+    40: {
+        title: 'Улун «Те Гуань Инь»',
+        variants: [
+            { label: '15 г', price: 130, stock: 7 },
+            { label: '25 г', price: 210, stock: 2 },
+            { label: '50 г', price: 360, stock: 1 }
+        ]
+    }
 };
 
 function cleanText(value, maxLength) {
