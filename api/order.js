@@ -75,7 +75,8 @@ const CATALOG = {
     32: { title: 'Шу Пуэр Dayi «V93»', price: 500, unit: 'шт', stock: 5 },
     33: { title: 'Шу Пуэр Dayi 7572', price: 1450, unit: 'шт', stock: 2 },
     34: { title: 'Шу Пуэр «Лао Тунчжи 908»', price: 70, unit: 'шт (8 г)', stock: 30 },
-    35: { title: 'Шэн Пуэр «Лао Тунчжи 918»', price: 70, unit: 'шт (8 г)', stock: 30 }
+    35: { title: 'Шэн Пуэр «Лао Тунчжи 918»', price: 70, unit: 'шт (8 г)', stock: 30 },
+    36: { title: 'Смола пуэра «Ассорти Ча Гао»', price: 150, unit: 'набор', orderUnitPlural: 'набора', stock: 9 }
 };
 
 function cleanText(value, maxLength) {
