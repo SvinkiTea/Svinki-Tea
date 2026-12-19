@@ -116,6 +116,14 @@ const CATALOG = {
             { label: '25 г', price: 200, stock: 3 },
             { label: '50 г', price: 325, stock: 1 }
         ]
+    },
+    44: {
+        title: 'Улун «Дун Дин»',
+        variants: [
+            { label: '15 г', price: 140, stock: 5 },
+            { label: '25 г', price: 220, stock: 2 },
+            { label: '50 г', price: 380, stock: 1 }
+        ]
     }
 };
 
