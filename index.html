@@ -2568,11 +2568,24 @@
             return product.cartUnit || product.unit;
         }
 
+        function formatPackCount(count) {
+            const value = Math.abs(Number(count)) % 100;
+            const lastDigit = value % 10;
+            const noun = value > 10 && value < 20
+                ? 'упаковок'
+                : lastDigit === 1
+                    ? 'упаковка'
+                    : lastDigit >= 2 && lastDigit <= 4
+                        ? 'упаковки'
+                        : 'упаковок';
+            return `${count} ${noun}`;
+        }
+
         function getStockDescription(product) {
             if (product.stockDescription) return product.stockDescription;
             return product.unit === 'шт'
                 ? `${product.stock} шт.`
-                : `${product.stock} уп. по ${product.unit}`;
+                : formatPackCount(product.stock);
         }
 
         function renderProductImage(product) {
@@ -2696,7 +2709,7 @@
             
             let html = renderProductGallery(product);
             if (product.variants) {
-                html += `<section class="pack-choice"><div class="pack-choice-heading"><strong>Выберите упаковку</strong></div><div class="pack-options">${product.variants.map((variant, index) => `<button type="button" class="pack-option${index === 0 ? ' selected' : ''}" onclick="selectPack(${product.id}, ${index})"><span>${variant.label}</span><strong>${formatPrice(variant.price)} ₽</strong><small>${variant.stock} в наличии</small></button>`).join('')}</div></section>`;
+                html += `<section class="pack-choice"><div class="pack-choice-heading"><strong>Выберите упаковку</strong></div><div class="pack-options">${product.variants.map((variant, index) => `<button type="button" class="pack-option${index === 0 ? ' selected' : ''}" onclick="selectPack(${product.id}, ${index})"><span>${variant.label}</span><strong>${formatPrice(variant.price)} ₽</strong><small>${formatPackCount(variant.stock)}</small></button>`).join('')}</div></section>`;
                 window.selectedPackIndex = 0;
                 window.currentProductId = product.id;
             }
@@ -2761,7 +2774,7 @@
                 button.classList.toggle('selected', buttonIndex === index);
             });
             document.getElementById('modal-price').innerText = `${formatPrice(variant.price)} ₽ / ${variant.label}`;
-            document.getElementById('modal-stock').innerText = `В наличии: ${variant.stock} упаков.`;
+            document.getElementById('modal-stock').innerText = `В наличии: ${formatPackCount(variant.stock)}`;
         }
 
         function closeProductModal() {
