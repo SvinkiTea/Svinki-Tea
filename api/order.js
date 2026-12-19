@@ -1,11 +1,6 @@
 // Server-side source of truth for the checkout. Keep this in sync with the product list in index.html.
 const CATALOG = {
-    1: { title: 'Монетка Шу Пуэра с зелёным мандарином', price: 30, unit: 'шт', stock: 15 },
-    2: { title: 'Да Хун Пао', price: 520, unit: '50 г', stock: 5 },
-    3: { title: 'Те Гуань Инь', price: 390, unit: '50 г', stock: 8 },
-    4: { title: 'Синьян Маоцзянь', price: 480, unit: '50 г', stock: 4 },
     5: { title: 'Стеклянная гайвань «Сан Цай»', price: 700, unit: 'шт', stock: 5 },
-    6: { title: 'Пиала глиняная', price: 350, unit: 'шт', stock: 6 },
     7: { title: 'Гайвань из фарфора «Бараний жир»', price: 800, unit: 'шт', stock: 5 },
     8: { title: 'Чахай «Квадрат»', price: 650, unit: 'шт', stock: 5 },
     9: { title: 'Чахай «Молоточковая фактура»', price: 750, unit: 'шт', stock: 5 },
