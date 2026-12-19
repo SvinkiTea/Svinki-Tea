@@ -108,6 +108,14 @@ const CATALOG = {
             { label: '15 г', price: 180, stock: 7 },
             { label: '25 г', price: 300, stock: 1 }
         ]
+    },
+    43: {
+        title: 'Улун «Хэй Улун» (Сильная прожарка)',
+        variants: [
+            { label: '15 г', price: 120, stock: 10 },
+            { label: '25 г', price: 200, stock: 3 },
+            { label: '50 г', price: 325, stock: 1 }
+        ]
     }
 };
 
