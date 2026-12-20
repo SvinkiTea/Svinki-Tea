@@ -1719,15 +1719,20 @@
         .pack-option:hover,.pack-option.selected {border-color:#9c7a42; box-shadow:0 0 0 2px #9c7a4220; background:#f7f0e3;}
         @media(max-width:520px) { .pack-options {grid-template-columns:repeat(2,minmax(0,1fr));} .pack-choice-heading {align-items:flex-start; flex-direction:column; gap:3px;} }
     </style>
+    <link rel="stylesheet" href="new-year.css">
+    <script src="new-year.js"></script>
 </head>
 <body>
 
     <header>
         <div class="header-inner">
-            <a href="#top" class="logo" aria-label="Svinki Tea — на главную">
-                <img src="logo.png" alt="Логотип Svinki Tea" class="logo-mark">
-                <span>Svinki Tea</span>
-            </a>
+            <div class="brand-cluster">
+                <a href="#top" class="logo" aria-label="Svinki Tea — на главную">
+                    <img src="logo.png" alt="Логотип Svinki Tea" class="logo-mark">
+                    <span>Svinki Tea</span>
+                </a>
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Включить новогоднюю тему" title="Включить новогоднюю тему">🎄</button>
+            </div>
             <nav class="main-nav" aria-label="Основная навигация">
                 <a href="#catalog">Каталог</a>
                 <a href="#about">О нас</a>
