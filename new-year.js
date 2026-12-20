@@ -57,9 +57,6 @@
             logos[index].src = source;
             logos[index].alt = alt;
         }
-
-        var favicon = document.querySelector('link[rel="icon"]');
-        if (favicon) favicon.href = source;
     }
 
     function updateToggle() {
@@ -105,12 +102,10 @@
             flake.className = 'new-year-snowflake';
             flake.textContent = '❄';
             flake.style.left = (Math.random() * 100).toFixed(2) + '%';
-            flake.style.setProperty('--flake-top', (5 + Math.random() * 90).toFixed(2) + '%');
-            flake.style.setProperty('--flake-size', (9 + Math.random() * 7).toFixed(1) + 'px');
-            flake.style.setProperty('--flake-duration', (8 + Math.random() * 8).toFixed(2) + 's');
-            flake.style.setProperty('--flake-delay', (-Math.random() * 16).toFixed(2) + 's');
-            flake.style.setProperty('--flake-drift', (Math.random() * 70 - 35).toFixed(1) + 'px');
-            flake.style.setProperty('--flake-opacity', (0.65 + Math.random() * 0.30).toFixed(2));
+            flake.style.fontSize = (9 + Math.random() * 7).toFixed(1) + 'px';
+            flake.style.opacity = (0.65 + Math.random() * 0.30).toFixed(2);
+            flake.style.animationDuration = (8 + Math.random() * 8).toFixed(2) + 's';
+            flake.style.animationDelay = (-Math.random() * 16).toFixed(2) + 's';
             snow.appendChild(flake);
         }
 
