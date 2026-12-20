@@ -1,0 +1,221 @@
+/* Shared layout for the emoji switch; all decorative rules are theme-scoped. */
+.brand-cluster {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 0.45rem;
+}
+
+.theme-toggle {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--card-bg);
+    color: var(--accent);
+    box-shadow: 0 2px 7px rgba(44, 34, 30, 0.10);
+    cursor: pointer;
+    font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+    font-size: 1.15rem;
+    line-height: 1;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-1px) rotate(-4deg);
+    border-color: var(--accent);
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid rgba(192, 90, 70, 0.35);
+    outline-offset: 3px;
+}
+
+/* The supplied photo replaces the tea-field hero only in New Year mode. */
+html.new-year-theme .hero {
+    background: linear-gradient(110deg, rgba(25, 13, 17, 0.72), rgba(25, 13, 17, 0.30)), url('assets/new-year/hero-lanterns.jpg') center 42% / cover no-repeat;
+    background-color: #2b171b;
+}
+
+/* Fixed overlay: snow keeps falling over the viewport while the site scrolls. */
+html.new-year-theme .new-year-snow {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+html.new-year-theme .new-year-snowflake {
+    position: absolute;
+    top: -12px;
+    display: block;
+    color: #FFFFFF;
+    font-size: var(--flake-size);
+    line-height: 1;
+    opacity: var(--flake-opacity);
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.65);
+    animation: new-year-snow-fall var(--flake-duration) linear infinite;
+    animation-delay: var(--flake-delay);
+    will-change: transform;
+}
+
+@keyframes new-year-snow-fall {
+    from {
+        transform: translate3d(0, -8vh, 0) rotate(0deg);
+    }
+    to {
+        transform: translate3d(var(--flake-drift), 110vh, 0) rotate(180deg);
+    }
+}
+
+/* The header is sticky, so these absolutely positioned lamps stay attached. */
+html.new-year-theme .new-year-lanterns {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 0;
+    height: 0;
+    overflow: visible;
+    pointer-events: none;
+}
+
+html.new-year-theme .new-year-lanterns::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    right: 0;
+    left: 0;
+    border-top: 1px solid rgba(157, 52, 52, 0.65);
+}
+
+html.new-year-theme .header-inner {
+    position: relative;
+    z-index: 1;
+}
+
+html.new-year-theme .new-year-lantern {
+    position: absolute;
+    top: 0;
+    width: 28px;
+    height: 72px;
+    margin-left: -14px;
+    transform-origin: 50% 0;
+    animation: new-year-lantern-sway 5s ease-in-out infinite alternate;
+    animation-delay: var(--lantern-delay);
+}
+
+html.new-year-theme .new-year-lantern-cord {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 22px;
+    background: #9D3434;
+}
+
+html.new-year-theme .new-year-lantern-body {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 30px;
+    border-radius: 45% 45% 50% 50%;
+    background: radial-gradient(circle at 35% 30%, #FF9A6A 0, #D94B3F 45%, #A92832 100%);
+    box-shadow: 0 3px 8px rgba(112, 32, 35, 0.25);
+    color: #F8D98A;
+    font-family: serif;
+    font-size: 13px;
+    line-height: 1;
+}
+
+html.new-year-theme .new-year-lantern-body::before,
+html.new-year-theme .new-year-lantern-body::after {
+    content: '';
+    position: absolute;
+    right: 5px;
+    left: 5px;
+    height: 3px;
+    border-radius: 2px;
+    background: #E6B85C;
+}
+
+html.new-year-theme .new-year-lantern-body::before {
+    top: -2px;
+}
+
+html.new-year-theme .new-year-lantern-body::after {
+    bottom: -2px;
+}
+
+html.new-year-theme .new-year-lantern-tassel {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    width: 2px;
+    height: 18px;
+    background: #D5A44C;
+    transform: translateX(-50%);
+}
+
+html.new-year-theme .new-year-lantern-tassel::after {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: -3px;
+    width: 8px;
+    height: 10px;
+    border-radius: 0 0 4px 4px;
+    background: #C43B3B;
+}
+
+@keyframes new-year-lantern-sway {
+    from { transform: rotate(-3deg); }
+    to { transform: rotate(3deg); }
+}
+
+@media (max-width: 680px) {
+    .brand-cluster {
+        gap: 0.3rem;
+    }
+
+    .theme-toggle {
+        flex-basis: 32px;
+        width: 32px;
+        height: 32px;
+        font-size: 1rem;
+    }
+
+    html.new-year-theme .hero {
+        background-position: 28% 42%;
+    }
+
+    html.new-year-theme .new-year-lantern:nth-child(2),
+    html.new-year-theme .new-year-lantern:nth-child(4) {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.new-year-theme .new-year-snow {
+        display: none;
+    }
+
+    html.new-year-theme .new-year-lantern {
+        animation: none;
+    }
+
+    .theme-toggle {
+        transition: none;
+    }
+}
