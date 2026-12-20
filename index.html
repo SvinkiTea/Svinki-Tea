@@ -1870,12 +1870,12 @@
                 </div>
                 <div class="footer-column">
                     <h3>Связь</h3>
-                    <p>Telegram: @svinkimanager</p>
-                    <p>Телефон: +7 (986) 906-08-98</p>
+                    <p>Telegram: <a href="https://t.me/svinkimanager" target="_blank" rel="noopener noreferrer">@svinkimanager</a></p>
+                    <p>Телефон: <a href="tel:+79869060898">+7 (986) 906-08-98</a></p>
                 </div>
                 <div class="footer-column">
                     <h3>График</h3>
-                    <p>6:00-2:00</p>
+                    <p>6:00–02:00</p>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -1902,8 +1902,8 @@
 
             <div class="cart-summary" id="cart-summary" hidden>
                 <div class="cart-summary-row">
-                    <span>Товары</span>
-                    <span id="cart-items-total">0 шт.</span>
+                    <span>Позиции</span>
+                    <span id="cart-items-total">0 позиций</span>
                 </div>
                 <div class="cart-summary-row cart-summary-total">
                     <span>Итого</span>
@@ -3168,7 +3168,8 @@
 
             let previousIndex = -1;
             try {
-                const savedIndex = Number(sessionStorage.getItem('svinki_last_hero_quote'));
+                const storedQuote = sessionStorage.getItem('svinki_last_hero_quote');
+                const savedIndex = storedQuote === null ? -1 : Number(storedQuote);
                 if (Number.isInteger(savedIndex) && savedIndex >= 0 && savedIndex < heroQuotes.length) {
                     previousIndex = savedIndex;
                 }
@@ -3192,12 +3193,25 @@
             }
         }
 
-        let cart = JSON.parse(localStorage.getItem('svinki_cart')) || [];
+        function loadCart() {
+            try {
+                const savedCart = JSON.parse(localStorage.getItem('svinki_cart') || '[]');
+                return Array.isArray(savedCart) ? savedCart : [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        let cart = loadCart();
         let currentFilter = 'all';
         let currentSort = 'popular';
         
         function saveCart() {
-            localStorage.setItem('svinki_cart', JSON.stringify(cart));
+            try {
+                localStorage.setItem('svinki_cart', JSON.stringify(cart));
+            } catch (error) {
+                // The cart remains available in memory when storage is unavailable.
+            }
         }
 
         function formatStock(product) {
@@ -3213,7 +3227,8 @@
         }
 
         function getCartUnit(product) {
-            return product.cartUnit || product.unit;
+            if (product.cartUnit) return product.cartUnit;
+            return product.unit === 'шт' ? 'за штуку' : product.unit;
         }
 
         function formatPackCount(count) {
@@ -3226,6 +3241,19 @@
                     : lastDigit >= 2 && lastDigit <= 4
                         ? 'упаковки'
                         : 'упаковок';
+            return `${count} ${noun}`;
+        }
+
+        function formatPositionCount(count) {
+            const value = Math.abs(Number(count)) % 100;
+            const lastDigit = value % 10;
+            const noun = value > 10 && value < 20
+                ? 'позиций'
+                : lastDigit === 1
+                    ? 'позиция'
+                    : lastDigit >= 2 && lastDigit <= 4
+                        ? 'позиции'
+                        : 'позиций';
             return `${count} ${noun}`;
         }
 
@@ -3352,7 +3380,8 @@
             if (!product) return;
 
             document.getElementById('modal-title').innerText = product.title;
-            document.getElementById('modal-price').innerText = `${product.price} ₽ / ${product.unit}`;
+            const modalPriceUnit = product.variants ? `/ ${product.unit}` : getProductUnit(product);
+            document.getElementById('modal-price').innerText = `${formatPrice(product.price)} ₽ ${modalPriceUnit}`;
             document.getElementById('modal-stock').innerText = `В наличии: ${getStockDescription(product)}`;
             
             let html = renderProductGallery(product);
@@ -3384,8 +3413,9 @@
                         <p><strong>★ Вкус:</strong> ${product.details.taste}</p>
                         ${product.details.aftertaste ? `<p><strong>★ Послевкусие:</strong> ${product.details.aftertaste}</p>` : ''}
                         ${product.details.format ? `<p><strong>★ Формат:</strong> ${product.details.format}</p>` : ''}
+                        ${product.details.roast ? `<p><strong>★ Прожарка:</strong> ${product.details.roast}</p>` : ''}
                         <p><strong>★ Происхождение:</strong> ${product.details.origin}</p>
-                        <p><strong>★ ${product.details.dateLabel || 'Дата прессовки'}:</strong> ${product.details.pressedDate}</p>
+                        ${product.details.pressedDate ? `<p><strong>★ ${product.details.dateLabel || 'Дата прессовки'}:</strong> ${product.details.pressedDate}</p>` : ''}
                     </div>
                     <p><strong>Заваривание:</strong> ${product.details.brew}</p>
                     <p><strong>Рекомендация:</strong> ${product.details.guide}</p>
@@ -3441,19 +3471,38 @@
 
         function normaliseCart() {
             const normalised = [];
+            if (!Array.isArray(cart)) cart = [];
 
             cart.forEach(item => {
-                // Пробник «Габа Да Хун Пао» (id 15) теперь вариант товара id 14 — переносим старые корзины.
-                if (item.id === 15) item = { ...item, id: 14, variantIndex: 0 };
+                if (!item || typeof item !== 'object') return;
 
-                const product = products.find(candidate => candidate.id === item.id);
+                // Пробник «Габа Да Хун Пао» (id 15) теперь вариант товара id 14 — переносим старые корзины.
+                if (Number(item.id) === 15) item = { ...item, id: 14, variantIndex: 0 };
+
+                const product = products.find(candidate => candidate.id === Number(item.id));
                 if (!product) return;
 
-                const variant = product.variants?.[item.variantIndex];
-                const chosen = variant ? { ...product, price: variant.price, unit: variant.label, stock: variant.stock, variantIndex: item.variantIndex } : product;
-                if (chosen.stock < 1) return;
-                const quantity = Math.max(1, Math.min(Number(item.quantity) || 1, chosen.stock));
-                normalised.push({ ...chosen, quantity });
+                const rawVariantIndex = item.variantIndex;
+                const variantIndex = rawVariantIndex === undefined || rawVariantIndex === null ? 0 : Number(rawVariantIndex);
+                const variant = product.variants?.[variantIndex];
+                if (product.variants && (!Number.isInteger(variantIndex) || !variant)) return;
+
+                const chosen = variant
+                    ? { ...product, price: variant.price, unit: variant.label, stock: variant.stock, variantIndex }
+                    : product;
+                if (!Number.isInteger(chosen.stock) || chosen.stock < 1) return;
+
+                const requestedQuantity = Number(item.quantity);
+                const safeQuantity = Number.isFinite(requestedQuantity) ? Math.floor(requestedQuantity) : 1;
+                const quantity = Math.max(1, Math.min(safeQuantity, chosen.stock));
+                const cartVariantIndex = variant ? variantIndex : -1;
+                const existing = normalised.find(candidate => candidate.id === chosen.id && (candidate.variantIndex ?? -1) === cartVariantIndex);
+
+                if (existing) {
+                    existing.quantity = Math.min(chosen.stock, existing.quantity + quantity);
+                } else {
+                    normalised.push({ ...chosen, ...(variant ? { variantIndex } : {}), quantity });
+                }
             });
 
             cart = normalised;
@@ -3488,7 +3537,7 @@
             const chosen = variant ? { ...product, price: variant.price, unit: variant.label, stock: variant.stock, variantIndex } : product;
             const cartItem = cart.find(item => item.id === id && (item.variantIndex ?? -1) === (variant ? variantIndex : -1));
             if (cartItem && cartItem.quantity >= chosen.stock) {
-                setCartStatus(`В корзине уже максимальное доступное количество: ${chosen.stock}.`, 'error');
+                setCartStatus(`В корзине уже максимальное доступное количество: ${getStockDescription(chosen)}.`, 'error');
                 return;
             }
 
@@ -3510,7 +3559,7 @@
             if (!cartItem || !product) return;
 
             if (delta > 0 && cartItem.quantity >= product.stock) {
-                setCartStatus(`Для «${product.title}» доступно не больше ${product.stock} шт.`, 'error');
+                setCartStatus(`Для «${product.title}» доступно не больше ${getStockDescription(product)}.`, 'error');
                 return;
             }
 
@@ -3553,7 +3602,7 @@
                     </div>
                 `;
                 totalElem.innerText = '0';
-                itemsTotal.innerText = '0 шт.';
+                itemsTotal.innerText = '0 позиций';
                 summary.hidden = true;
                 checkoutForm.hidden = true;
                 renderProducts();
@@ -3563,9 +3612,8 @@
             let total = 0;
             list.innerHTML = '';
             cart.forEach(item => {
-                const product = products.find(candidate => candidate.id === item.id);
                 total += item.price * item.quantity;
-                const isAtStockLimit = item.quantity >= product.stock;
+                const isAtStockLimit = item.quantity >= item.stock;
                 list.innerHTML += `
                     <article class="cart-item">
                         <div class="cart-item-main">
@@ -3586,7 +3634,7 @@
             });
 
             totalElem.innerText = formatPrice(total);
-            itemsTotal.innerText = `${count} ${count === 1 ? 'шт.' : 'шт.'}`;
+            itemsTotal.innerText = formatPositionCount(cart.length);
             summary.hidden = false;
             checkoutForm.hidden = false;
             renderProducts();
