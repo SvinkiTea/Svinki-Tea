@@ -1,0 +1,169 @@
+/* Optional New Year theme. Visual overrides are scoped to html.new-year-theme. */
+
+.theme-toggle {
+    appearance: none;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--card-bg);
+    color: var(--accent);
+    padding: 0.45rem 0.75rem;
+    font: 600 0.78rem/1.2 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-1px);
+    border-color: var(--accent);
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid rgba(192, 90, 70, 0.35);
+    outline-offset: 3px;
+}
+
+.main-nav .theme-toggle {
+    margin-left: 0.25rem;
+}
+
+html.new-year-theme {
+    --bg-color: #F8F1E8;
+    --card-bg: #FFFAF4;
+    --text-main: #382A2C;
+    --accent: #A33B46;
+    --accent-hover: #7E2735;
+    --border: #E7D2C2;
+    --tag-bg: #F5E6DC;
+    --ink-soft: #715C58;
+    --sage: #687054;
+    --sage-light: #EDF0E4;
+    --peach: #F8E4DC;
+    --warm-sand: #F5E9DC;
+}
+
+html.new-year-theme body {
+    background-color: var(--bg-color);
+}
+
+html.new-year-theme header {
+    border-bottom: 2px solid #D7B276;
+}
+
+html.new-year-theme .logo > span {
+    color: #8E2F3C;
+}
+
+html.new-year-theme .logo-mark {
+    border: 2px solid #E2BD78;
+    background: #FFFFFF;
+    box-shadow: 0 3px 12px rgba(92, 44, 38, 0.18);
+}
+
+html.new-year-theme .hero {
+    background: linear-gradient(110deg, rgba(111, 41, 53, 0.88), rgba(111, 41, 53, 0.48)), url('hero-bg.jpg') center/cover no-repeat;
+    background-color: #6F2935;
+    border-bottom-color: #D7B276;
+}
+
+html.new-year-theme .hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.85) 0 1.5px, transparent 2px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.55) 0 1px, transparent 1.5px);
+    background-size: 180px 180px, 260px 260px;
+    background-position: 0 0, 70px 90px;
+    opacity: 0.55;
+    animation: new-year-snowfall 16s linear infinite;
+}
+
+html.new-year-theme .hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+html.new-year-theme .hero-eyebrow {
+    color: #F7D9A0;
+}
+
+html.new-year-theme .hero-eyebrow::before {
+    content: '❄';
+}
+
+html.new-year-theme .hero h1 {
+    color: #FFF8EC;
+}
+
+html.new-year-theme .hero p {
+    color: #F8E8D5;
+}
+
+html.new-year-theme .section-eyebrow {
+    color: #9A5A45;
+}
+
+html.new-year-theme .friendly-note {
+    background: #F3E2D5;
+}
+
+html.new-year-theme .story-section {
+    background: #F4E8DC;
+}
+
+html.new-year-theme .service-section {
+    background: #EFE1D5;
+}
+
+html.new-year-theme .product-card {
+    border-color: rgba(163, 59, 70, 0.16);
+}
+
+html.new-year-theme .product-card:hover {
+    box-shadow: 0 12px 24px rgba(113, 46, 48, 0.10);
+}
+
+html.new-year-theme footer {
+    background: #F3E7DC;
+}
+
+html.new-year-theme .theme-toggle {
+    background: #7E2735;
+    border-color: #D7B276;
+    color: #FFF4DF;
+}
+
+html.new-year-theme .theme-toggle:hover {
+    background: #6F2130;
+}
+
+@keyframes new-year-snowfall {
+    from {
+        background-position: 0 -180px, 70px -170px;
+    }
+    to {
+        background-position: 0 180px, 70px 350px;
+    }
+}
+
+@media (max-width: 680px) {
+    .theme-toggle {
+        padding: 0.35rem 0.55rem;
+        font-size: 0.72rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.new-year-theme .hero::before {
+        animation: none;
+    }
+
+    .theme-toggle {
+        transition: none;
+    }
+}
