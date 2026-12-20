@@ -121,12 +121,14 @@
         var decorations = document.createElement('div');
         decorations.className = 'new-year-lanterns';
         decorations.setAttribute('aria-hidden', 'true');
-        var positions = [4, 25, 50, 75, 96];
+        var positions = [7, 18, 84];
+        var scales = [1.05, 0.82, 1.12];
 
         for (var index = 0; index < positions.length; index += 1) {
             var lantern = document.createElement('span');
             lantern.className = 'new-year-lantern';
             lantern.style.left = positions[index] + '%';
+            lantern.style.setProperty('--lantern-scale', scales[index]);
             lantern.style.setProperty('--lantern-delay', (-index * 0.7) + 's');
 
             var cord = document.createElement('span');
