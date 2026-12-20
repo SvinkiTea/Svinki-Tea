@@ -96,14 +96,15 @@
         snow.setAttribute('aria-hidden', 'true');
 
         var viewportWidth = window.innerWidth || 1200;
-        var count = viewportWidth < 680 ? 28 : 40;
+        var isMobile = viewportWidth <= 680;
+        var count = isMobile ? 12 : 40;
         for (var index = 0; index < count; index += 1) {
             var flake = document.createElement('span');
             flake.className = 'new-year-snowflake';
             flake.textContent = '❄';
             flake.style.left = (Math.random() * 100).toFixed(2) + '%';
-            flake.style.fontSize = (9 + Math.random() * 7).toFixed(1) + 'px';
-            flake.style.opacity = (0.65 + Math.random() * 0.30).toFixed(2);
+            flake.style.setProperty('--flake-size', (9 + Math.random() * 7).toFixed(1) + 'px');
+            flake.style.setProperty('--flake-opacity', (0.65 + Math.random() * 0.30).toFixed(2));
             flake.style.animationDuration = (8 + Math.random() * 8).toFixed(2) + 's';
             flake.style.animationDelay = (-Math.random() * 16).toFixed(2) + 's';
             snow.appendChild(flake);
