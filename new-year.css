@@ -46,7 +46,12 @@ html.new-year-theme .hero {
 /* Fixed overlay: snow keeps falling over the viewport while the site scrolls. */
 html.new-year-theme .new-year-snow {
     position: fixed;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     z-index: 1100;
     overflow: hidden;
     pointer-events: none;
@@ -56,11 +61,13 @@ html.new-year-theme .new-year-snowflake {
     position: absolute;
     top: -12px;
     display: block;
-    color: #FFFFFF;
+    color: #E8F7FF;
+    font-family: Arial, 'Segoe UI Symbol', sans-serif;
     font-size: var(--flake-size);
+    font-weight: 700;
     line-height: 1;
     opacity: var(--flake-opacity);
-    text-shadow: 0 0 4px rgba(255, 255, 255, 0.65);
+    text-shadow: 0 0 2px #6B8794, 0 0 5px rgba(107, 135, 148, 0.65);
     animation: new-year-snow-fall var(--flake-duration) linear infinite;
     animation-delay: var(--flake-delay);
     will-change: transform;
@@ -75,14 +82,16 @@ html.new-year-theme .new-year-snowflake {
     }
 }
 
-/* The header is sticky, so these absolutely positioned lamps stay attached. */
+/* Lamps have their own strip below the header content, never over the text. */
+html.new-year-theme header {
+    display: block;
+}
+
 html.new-year-theme .new-year-lanterns {
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
+    position: relative;
+    width: 100%;
+    height: 54px;
     z-index: 0;
-    height: 0;
     overflow: visible;
     pointer-events: none;
 }
@@ -105,7 +114,7 @@ html.new-year-theme .new-year-lantern {
     position: absolute;
     top: 0;
     width: 28px;
-    height: 72px;
+    height: 54px;
     margin-left: -14px;
     transform-origin: 50% 0;
     animation: new-year-lantern-sway 5s ease-in-out infinite alternate;
@@ -117,25 +126,25 @@ html.new-year-theme .new-year-lantern-cord {
     top: 0;
     left: 50%;
     width: 1px;
-    height: 22px;
+    height: 9px;
     background: #9D3434;
 }
 
 html.new-year-theme .new-year-lantern-body {
     position: absolute;
-    top: 20px;
+    top: 8px;
     left: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 28px;
-    height: 30px;
+    height: 26px;
     border-radius: 45% 45% 50% 50%;
     background: radial-gradient(circle at 35% 30%, #FF9A6A 0, #D94B3F 45%, #A92832 100%);
     box-shadow: 0 3px 8px rgba(112, 32, 35, 0.25);
     color: #F8D98A;
     font-family: serif;
-    font-size: 13px;
+    font-size: 12px;
     line-height: 1;
 }
 
@@ -160,10 +169,10 @@ html.new-year-theme .new-year-lantern-body::after {
 
 html.new-year-theme .new-year-lantern-tassel {
     position: absolute;
-    top: 50px;
+    top: 34px;
     left: 50%;
     width: 2px;
-    height: 18px;
+    height: 13px;
     background: #D5A44C;
     transform: translateX(-50%);
 }
@@ -171,10 +180,10 @@ html.new-year-theme .new-year-lantern-tassel {
 html.new-year-theme .new-year-lantern-tassel::after {
     content: '';
     position: absolute;
-    top: 14px;
+    top: 9px;
     left: -3px;
     width: 8px;
-    height: 10px;
+    height: 7px;
     border-radius: 0 0 4px 4px;
     background: #C43B3B;
 }
@@ -200,6 +209,34 @@ html.new-year-theme .new-year-lantern-tassel::after {
         background-position: 28% 42%;
     }
 
+    html.new-year-theme .new-year-lanterns {
+        height: 44px;
+    }
+
+    html.new-year-theme .new-year-lantern {
+        height: 44px;
+    }
+
+    html.new-year-theme .new-year-lantern-cord {
+        height: 7px;
+    }
+
+    html.new-year-theme .new-year-lantern-body {
+        top: 6px;
+        height: 21px;
+        font-size: 10px;
+    }
+
+    html.new-year-theme .new-year-lantern-tassel {
+        top: 27px;
+        height: 11px;
+    }
+
+    html.new-year-theme .new-year-lantern-tassel::after {
+        top: 7px;
+        height: 6px;
+    }
+
     html.new-year-theme .new-year-lantern:nth-child(2),
     html.new-year-theme .new-year-lantern:nth-child(4) {
         display: none;
@@ -207,8 +244,10 @@ html.new-year-theme .new-year-lantern-tassel::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html.new-year-theme .new-year-snow {
-        display: none;
+    html.new-year-theme .new-year-snowflake {
+        top: var(--flake-top);
+        transform: none;
+        animation: none;
     }
 
     html.new-year-theme .new-year-lantern {
