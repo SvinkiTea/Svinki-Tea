@@ -110,8 +110,9 @@ html.new-year-theme .new-year-lantern {
     background: transparent;
     transform: scale(var(--lantern-scale, 1));
     transform-origin: 50% 0;
-    animation: new-year-lantern-sway 5s ease-in-out infinite alternate;
+    animation: new-year-lantern-sway 6s ease-in-out infinite alternate;
     animation-delay: var(--lantern-delay);
+    animation-play-state: running;
 }
 
 html.new-year-theme .new-year-lantern-cord {
@@ -182,8 +183,8 @@ html.new-year-theme .new-year-lantern-tassel::after {
 }
 
 @keyframes new-year-lantern-sway {
-    from { transform: scale(var(--lantern-scale, 1)) rotate(-3deg); }
-    to { transform: scale(var(--lantern-scale, 1)) rotate(3deg); }
+    from { transform: scale(var(--lantern-scale, 1)) rotate(-1.2deg); }
+    to { transform: scale(var(--lantern-scale, 1)) rotate(1.2deg); }
 }
 
 @media (max-width: 680px) {
@@ -232,10 +233,6 @@ html.new-year-theme .new-year-lantern-tassel::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html.new-year-theme .new-year-lantern {
-        animation: none;
-    }
-
     .theme-toggle {
         transition: none;
     }
