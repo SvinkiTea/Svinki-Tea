@@ -227,6 +227,21 @@ function createOrderItems(cart) {
     return orderItems;
 }
 
+async function sendTelegramMessage(botToken, chatId, message) {
+    const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            chat_id: chatId,
+            text: message
+        })
+    });
+
+    if (!response.ok) {
+        throw new Error('Failed to send message to Telegram');
+    }
+}
+
 export default async function handler(req, res) {
     if (req.method !== 'POST') {
         return res.status(405).json({ error: 'Method not allowed' });
@@ -262,18 +277,18 @@ export default async function handler(req, res) {
 
     message += `\n💰 Итого: ${total} ₽`;
 
-    try {
-        const telegramResponse = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                chat_id: CHAT_ID,
-                text: message
-            })
-        });
+    const friendChatId = (process.env.FRIEND_CHAT_ID || '@svinkimanager').trim();
 
-        if (!telegramResponse.ok) {
-            throw new Error('Failed to send message to Telegram');
+    try {
+        await sendTelegramMessage(BOT_TOKEN, CHAT_ID, message);
+
+        if (friendChatId && friendChatId !== CHAT_ID) {
+            try {
+                await sendTelegramMessage(BOT_TOKEN, friendChatId, message);
+            } catch (friendError) {
+                // Do not make the customer retry after the primary order was accepted.
+                console.error('Failed to send order notification to friend', friendError);
+            }
         }
 
         return res.status(200).json({ success: true });
