@@ -277,7 +277,7 @@ export default async function handler(req, res) {
 
     message += `\n💰 Итого: ${total} ₽`;
 
-    const friendChatId = (process.env.FRIEND_CHAT_ID || '@svinkimanager').trim();
+    const friendChatId = (process.env.FRIEND_CHAT_ID || '7996165707').trim();
 
     try {
         await sendTelegramMessage(BOT_TOKEN, CHAT_ID, message);
