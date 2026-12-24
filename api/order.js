@@ -168,7 +168,15 @@ const CATALOG = {
             { label: '50 г', price: 520, stock: 2 }
         ]
     },
-    52: { title: 'Чайный питомец «Золотая свинка» (Ча Чун / 茶宠)', price: 350, unit: 'шт', stock: 4 }
+    52: { title: 'Чайный питомец «Золотая свинка» (Ча Чун / 茶宠)', price: 350, unit: 'шт', stock: 4 },
+    53: {
+        title: 'Улун «Да Хун Пао» (Стиль Аньси)',
+        variants: [
+            { label: '15 г', price: 120, stock: 10 },
+            { label: '50 г', price: 325, stock: 1 },
+            { label: '100 г', price: 600, stock: 1 }
+        ]
+    }
 };
 
 function cleanText(value, maxLength) {
